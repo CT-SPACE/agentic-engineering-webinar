@@ -1,1 +1,201 @@
-{}
+{
+	"questions": [
+		{
+			"day": 1,
+			"type": "mc",
+			"question": "Welche Pflanze küsst man sich traditionell unter?",
+			"options": ["Tanne", "Mistelzweig", "Stechpalme", "Efeu"],
+			"correctIndex": 1,
+			"reward": "🎁 Türchen 1 geöffnet — der Advent kann beginnen!"
+		},
+		{
+			"day": 2,
+			"type": "mc",
+			"question": "In welchem Land wurde der geschmückte Weihnachtsbaum als Brauch besonders geprägt?",
+			"options": ["Italien", "Deutschland", "Spanien", "Norwegen"],
+			"correctIndex": 1,
+			"reward": "✨ Ein bisschen Baumglanz für dich."
+		},
+		{
+			"day": 3,
+			"type": "mc",
+			"question": "Wie viele Türchen hat ein klassischer Adventskalender?",
+			"options": ["21", "23", "24", "25"],
+			"correctIndex": 2,
+			"reward": "❄️ Zwei Türchen geschafft!"
+		},
+		{
+			"day": 4,
+			"type": "mc",
+			"question": "Welche Tiere ziehen traditionell den Schlitten des Weihnachtsmanns?",
+			"options": ["Esel", "Rentiere", "Pferde", "Hunde"],
+			"correctIndex": 1,
+			"reward": "🦌 Hufgetrappel im Schnee."
+		},
+		{
+			"day": 5,
+			"type": "mc",
+			"question": "Wie wünscht man sich in Spanien „Frohe Weihnachten“?",
+			"options": ["Buon Natale", "Feliz Navidad", "Joyeux Noël", "Glædelig Jul"],
+			"correctIndex": 1,
+			"reward": "🌟 Feliz Navidad!"
+		},
+		{
+			"day": 6,
+			"type": "mc",
+			"question": "Welche Farbe hat der klassische Weihnachtsstern?",
+			"options": ["Blau", "Weiß", "Rot", "Gelb"],
+			"correctIndex": 2,
+			"reward": "🌺 Ein roter Stern leuchtet für dich."
+		},
+		{
+			"day": 7,
+			"type": "mc",
+			"question": "Wie heißt der Weihnachtsmann in Finnland?",
+			"options": ["Joulupukki", "Julenisse", "Père Noël", "Babbo Natale"],
+			"correctIndex": 0,
+			"reward": "🎅 Joulupukki grüßt dich!"
+		},
+		{
+			"day": 8,
+			"type": "mc",
+			"question": "Was gehört in England traditionell zum Weihnachtsessen?",
+			"options": ["Paella", "Truthahn", "Pizza", "Sushi"],
+			"correctIndex": 1,
+			"reward": "🍽️ Guten Appetit!"
+		},
+		{
+			"day": 9,
+			"type": "mc",
+			"question": "An welchem Datum ist Heiligabend?",
+			"options": ["23. Dezember", "24. Dezember", "25. Dezember", "6. Dezember"],
+			"correctIndex": 1,
+			"reward": "🕯️ Die Kerzen brennen hell."
+		},
+		{
+			"day": 10,
+			"type": "mc",
+			"question": "Wie viele Kerzen stehen traditionell auf einem Adventskranz?",
+			"options": ["2", "3", "4", "5"],
+			"correctIndex": 2,
+			"reward": "🕯️ Vier Flammen, ein warmes Licht."
+		},
+		{
+			"day": 11,
+			"type": "mc",
+			"question": "Welches Gewürz ist typisch für Lebkuchen?",
+			"options": ["Zimt", "Kurkuma", "Chili", "Koriander"],
+			"correctIndex": 0,
+			"reward": "🍪 Es duftet nach Lebkuchen."
+		},
+		{
+			"day": 12,
+			"type": "mc",
+			"question": "Was krönt traditionell die Spitze des Weihnachtsbaums?",
+			"options": ["Engel oder Stern", "Schleife", "Kugel", "Glocke"],
+			"correctIndex": 0,
+			"reward": "⭐ Die Spitze leuchtet."
+		},
+		{
+			"day": 13,
+			"type": "mc",
+			"question": "Wie heißt das Rentier mit der roten Nase?",
+			"options": ["Dasher", "Rudolph", "Comet", "Vixen"],
+			"correctIndex": 1,
+			"reward": "🔴 Rudolph nickt dir zu."
+		},
+		{
+			"day": 14,
+			"type": "mc",
+			"question": "In welchem Land fällt Weihnachten in den Sommer?",
+			"options": ["Kanada", "Australien", "Schweden", "Irland"],
+			"correctIndex": 1,
+			"reward": "☀️ Weihnachten am Strand."
+		},
+		{
+			"day": 15,
+			"type": "mc",
+			"question": "Wie nennt man das gegenseitige Beschenken mit ausgelosten Partnern?",
+			"options": ["Wichteln", "Krampeln", "Sterneln", "Nikolausern"],
+			"correctIndex": 0,
+			"reward": "🎁 Ein kleines Geschenk für dich."
+		},
+		{
+			"day": 16,
+			"type": "mc",
+			"question": "Welcher Nadelbaum ist der klassische Weihnachtsbaum?",
+			"options": ["Kiefer", "Nordmanntanne", "Lärche", "Wacholder"],
+			"correctIndex": 1,
+			"reward": "🌲 Immergrün und dicht."
+		},
+		{
+			"day": 17,
+			"type": "mc",
+			"question": "Was ist ein „Stollen“?",
+			"options": ["Ein Weihnachtsgebäck", "Ein Schlitten", "Ein Lied", "Ein Kranz"],
+			"correctIndex": 0,
+			"reward": "🍰 Ein Stück Stollen für dich."
+		},
+		{
+			"day": 18,
+			"type": "mc",
+			"question": "Wann beginnt die Adventszeit?",
+			"options": [
+				"Am 1. Dezember",
+				"Am ersten Sonntag im Dezember",
+				"Vier Sonntage vor Weihnachten",
+				"Am 6. Dezember"
+			],
+			"correctIndex": 2,
+			"reward": "🕯️ Der erste Adventssonntag ist der Start."
+		},
+		{
+			"day": 19,
+			"type": "mc",
+			"question": "In welcher Stadt findet der berühmte Christkindlesmarkt statt?",
+			"options": ["München", "Nürnberg", "Köln", "Dresden"],
+			"correctIndex": 1,
+			"reward": "🏘️ Glühwein und Lichterglanz."
+		},
+		{
+			"day": 20,
+			"type": "mc",
+			"question": "Was steckt traditionell am Nikolaustag im Schuh?",
+			"options": ["Ein Stein", "Süßigkeiten", "Eine Feder", "Ein Brief"],
+			"correctIndex": 1,
+			"reward": "👢 Der Stiefel ist prall gefüllt."
+		},
+		{
+			"day": 21,
+			"type": "mc",
+			"question": "Wie heißt „Stille Nacht“ auf Englisch?",
+			"options": ["Holy Night", "Silent Night", "Quiet Night", "Snowy Night"],
+			"correctIndex": 1,
+			"reward": "🎶 Silent night, holy night."
+		},
+		{
+			"day": 22,
+			"type": "mc",
+			"question": "In welchem Jahr wurde „Stille Nacht“ erstmals aufgeführt?",
+			"options": ["1718", "1818", "1918", "1958"],
+			"correctIndex": 1,
+			"reward": "🎼 Ein Lied reist um die Welt."
+		},
+		{
+			"day": 23,
+			"type": "mc",
+			"question": "Welche Figur begleitet den Heiligen Nikolaus im Alpenraum?",
+			"options": ["Krampus", "Kobold", "Percht", "Wichtel"],
+			"correctIndex": 0,
+			"reward": "🔔 Fast geschafft — ein Türchen bleibt."
+		},
+		{
+			"day": 24,
+			"type": "mc",
+			"question": "Welches Weihnachtslied gilt als das meistgespielte der Welt?",
+			"options": ["Jingle Bells", "Stille Nacht", "O Tannenbaum", "White Christmas"],
+			"correctIndex": 1,
+			"reward": "🌟 Türchen 24 geöffnet — frohe Weihnachten!"
+		}
+	]
+}
