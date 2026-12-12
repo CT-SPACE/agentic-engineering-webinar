@@ -1,0 +1,571 @@
+:root {
+	color-scheme: light;
+	--bg: #f4f8fb;
+	--bg-deep: #e6eef6;
+	--surface: #ffffff;
+	--text: #2b3a4a;
+	--muted: #55677a;
+	--ice: #5b8fb9;
+	--ice-strong: #2f6d9e;
+	--ice-soft: #d8e8f4;
+	--gold: #a8801f;
+	--gold-soft: #fbf4df;
+	--border: #d9e4ec;
+	--shadow: 0 10px 24px rgba(43, 58, 74, 0.08);
+	--shadow-strong: 0 24px 60px rgba(43, 58, 74, 0.22);
+	--radius-lg: 20px;
+	--radius-md: 14px;
+	--radius-sm: 10px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	background:
+		radial-gradient(circle at 15% 0%, #ffffff 0%, transparent 45%),
+		linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+	color: var(--text);
+	font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	line-height: 1.5;
+}
+
+body.has-dialog {
+	overflow: hidden;
+}
+
+/* ---------- Decorative snow ---------- */
+
+.snow {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.snow__flake {
+	position: absolute;
+	top: -8vh;
+	color: rgba(91, 143, 185, 0.35);
+	animation-name: snow-fall;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	user-select: none;
+}
+
+@keyframes snow-fall {
+	from {
+		transform: translateY(-10vh) rotate(0deg);
+	}
+	to {
+		transform: translateY(115vh) rotate(200deg);
+	}
+}
+
+/* ---------- Page ---------- */
+
+.page {
+	position: relative;
+	z-index: 1;
+	max-width: 1020px;
+	margin: 0 auto;
+	padding: 40px 20px 56px;
+}
+
+.hero {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.hero__eyebrow {
+	margin: 0 0 8px;
+	font-size: 0.8rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ice-strong);
+}
+
+.hero__title {
+	margin: 0 0 10px;
+	font-size: clamp(2rem, 6vw, 3rem);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.hero__lead {
+	margin: 0 auto;
+	max-width: 46ch;
+	color: var(--muted);
+}
+
+.hero__status {
+	margin: 16px auto 0;
+	font-weight: 600;
+	color: var(--ice-strong);
+}
+
+/* ---------- Calendar grid ---------- */
+
+.calendar {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	grid-auto-flow: dense;
+	gap: 12px;
+}
+
+.door {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	min-height: 86px;
+	padding: 12px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.door:hover:not([aria-disabled="true"]) {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 28px rgba(43, 58, 74, 0.14);
+}
+
+.door:focus-visible {
+	outline: 3px solid var(--ice-strong);
+	outline-offset: 2px;
+}
+
+.door__number {
+	font-size: 1.4rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.door__icon {
+	position: absolute;
+	right: 10px;
+	bottom: 8px;
+	font-size: 1rem;
+	opacity: 0.85;
+}
+
+.door--wide {
+	grid-column: span 2;
+}
+
+.door--tall {
+	grid-row: span 2;
+}
+
+.door--big {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+.door--big .door__number {
+	font-size: 2.2rem;
+}
+
+.door--big .door__icon {
+	font-size: 1.7rem;
+}
+
+.door--locked {
+	background: #edf2f7;
+	border-style: dashed;
+	color: var(--muted);
+	box-shadow: none;
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+.door--locked .door__icon {
+	filter: grayscale(1);
+	opacity: 0.45;
+}
+
+.door--big.door--locked {
+	background: #f7f3e8;
+	border-color: #d8c89a;
+}
+
+.door--open {
+	border-color: var(--ice);
+	background: linear-gradient(160deg, #ffffff 10%, var(--ice-soft) 100%);
+	box-shadow:
+		0 0 0 3px rgba(91, 143, 185, 0.18),
+		var(--shadow);
+}
+
+.door--open .door__icon {
+	color: var(--ice-strong);
+	animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.door--solved {
+	border-color: var(--gold);
+	background: linear-gradient(160deg, #ffffff 0%, var(--gold-soft) 100%);
+}
+
+.door--solved .door__icon {
+	color: var(--gold);
+	font-size: 1.2rem;
+	text-shadow: 0 0 8px rgba(201, 162, 39, 0.55);
+}
+
+.door--solved.door--big .door__icon {
+	font-size: 2rem;
+}
+
+@keyframes twinkle {
+	0%,
+	100% {
+		opacity: 0.5;
+		transform: scale(0.9);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.15);
+	}
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+	margin-top: 32px;
+	text-align: center;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.button--ghost {
+	background: transparent;
+	border-color: var(--border);
+	color: var(--muted);
+}
+
+.button--ghost:hover {
+	border-color: var(--ice);
+	color: var(--ice-strong);
+	background: rgba(91, 143, 185, 0.08);
+}
+
+.button:focus-visible {
+	outline: 3px solid var(--ice-strong);
+	outline-offset: 2px;
+}
+
+/* ---------- Dialog ---------- */
+
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	background: rgba(30, 45, 60, 0.45);
+	animation: overlay-in 0.15s ease;
+}
+
+.overlay--closing {
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+@keyframes overlay-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.dialog {
+	width: min(520px, 100%);
+	max-height: 90vh;
+	overflow: auto;
+	padding: 24px;
+	background: var(--surface);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-strong);
+	animation: dialog-in 0.2s ease;
+}
+
+@keyframes dialog-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.dialog--shake {
+	animation: dialog-shake 0.4s ease;
+}
+
+@keyframes dialog-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-6px);
+	}
+	75% {
+		transform: translateX(6px);
+	}
+}
+
+.dialog__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.dialog__day {
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ice-strong);
+}
+
+.dialog__close {
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--muted);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.dialog__close:hover {
+	background: var(--ice-soft);
+	color: var(--text);
+}
+
+.dialog__close:focus-visible {
+	outline: 3px solid var(--ice-strong);
+	outline-offset: 1px;
+}
+
+.dialog__title {
+	margin: 12px 0 18px;
+	font-size: 1.3rem;
+	line-height: 1.4;
+}
+
+.dialog__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.dialog__feedback {
+	min-height: 1.4em;
+	margin: 4px 0 0;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+/* ---------- Answer options ---------- */
+
+.options {
+	display: grid;
+	gap: 8px;
+}
+
+.option {
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.option:hover:not(:disabled) {
+	border-color: var(--ice);
+	background: #f7fbfe;
+}
+
+.option:focus-visible {
+	outline: 3px solid var(--ice-strong);
+	outline-offset: 2px;
+}
+
+.option:disabled {
+	cursor: default;
+}
+
+.option--wrong {
+	border-color: #b04343;
+	background: #fdf1f1;
+	color: #8a2b2b;
+}
+
+.option--correct {
+	border-color: #2e7d4f;
+	background: #eef8f0;
+	color: #24603a;
+}
+
+/* ---------- Snow star / reward ---------- */
+
+.snow-star {
+	align-self: center;
+	width: 120px;
+	height: 120px;
+	border: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle, #fffdf4 0%, #fdf6e0 60%, transparent 70%);
+	color: var(--gold);
+	font-size: 4.5rem;
+	line-height: 1;
+	cursor: pointer;
+	text-shadow: 0 0 18px rgba(201, 162, 39, 0.55);
+	animation: star-glow 2.8s ease-in-out infinite;
+}
+
+.snow-star:hover {
+	transform: scale(1.05);
+}
+
+.snow-star:focus-visible {
+	outline: 3px solid var(--ice-strong);
+	outline-offset: 4px;
+}
+
+@keyframes star-glow {
+	0%,
+	100% {
+		transform: scale(1) rotate(-4deg);
+	}
+	50% {
+		transform: scale(1.07) rotate(4deg);
+	}
+}
+
+.reward {
+	margin: 0;
+	text-align: center;
+	font-size: 1.05rem;
+	line-height: 1.5;
+}
+
+.solution {
+	margin: 0;
+	padding: 12px 14px;
+	border-left: 3px solid var(--ice);
+	border-radius: var(--radius-sm);
+	background: #f7fbfe;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 760px) {
+	.calendar {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.door {
+		min-height: 74px;
+		padding: 10px;
+	}
+
+	/* Only the finale keeps its special size on narrow screens – other spans
+	   would leave holes in the 4-column layout. */
+	.door--wide,
+	.door--tall {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.door--big {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+}
+
+@media (max-width: 460px) {
+	.page {
+		padding: 28px 14px 40px;
+	}
+
+	.calendar {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.door__number {
+		font-size: 1.2rem;
+	}
+
+	.dialog {
+		padding: 18px;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+
+	.snow {
+		display: none;
+	}
+}
