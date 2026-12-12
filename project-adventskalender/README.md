@@ -33,18 +33,9 @@ Truth) und werden statisch in die App importiert. Optional lässt sich die Datei
 
 ## Datums-Logik
 
-Für die Demo ist die Datums-Freischaltung **aus** (sequenziell spielbar). Aktivieren im
-Browser über die Konsole:
-
-```js
-localStorage.setItem("dateLock", "1"); location.reload();
-```
-
-Deaktivieren:
-
-```js
-localStorage.removeItem("dateLock"); location.reload();
-```
+Kommt mit Epic 2: `DATE_LOCK_ENABLED` (Default `false`) schaltet dann die datumsbasierte
+Freischaltung samt Nachhol-Logik zu; aktivierbar über die Browser-Konsole.
+Bis dahin ist der Kalender rein sequenziell spielbar.
 
 ## Struktur
 

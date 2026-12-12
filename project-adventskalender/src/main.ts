@@ -7,5 +7,5 @@ if (!root) {
 	throw new Error("App root #app not found in index.html");
 }
 
-initSnow(root);
 createApp(root);
+initSnow(root);
