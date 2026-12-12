@@ -1,17 +1,14 @@
-import { DAYS } from "../config";
+import { getUnlockedDayCount } from "../config";
 import { days, questionsByDay } from "../data";
-import { nextPlayableDay } from "../logic/progress";
-import {
-	loadProgress,
-	resetProgress,
-	saveProgress,
-} from "../logic/storage";
+import { firstOpenDay } from "../logic/progress";
+import { loadProgress, resetProgress, saveProgress } from "../logic/storage";
 import type { Progress } from "../types";
 import { renderCalendar } from "./calendar";
 import { openDoorDialog } from "./dialog";
 
 export function createApp(root: HTMLElement): void {
 	let progress: Progress = loadProgress(days);
+	const unlockedDayCount = getUnlockedDayCount();
 
 	const page = document.createElement("div");
 	page.className = "page";
@@ -30,7 +27,7 @@ export function createApp(root: HTMLElement): void {
 	const lead = document.createElement("p");
 	lead.className = "hero__lead";
 	lead.textContent =
-		"Öffne jeden Tag ein Türchen – erst wenn eine Aufgabe gelöst ist, öffnet sich das nächste.";
+		"Jeden Tag öffnet sich ein neues Türchen. Alle bisherigen Türchen sind spielbar – in beliebiger Reihenfolge.";
 
 	const status = document.createElement("p");
 	status.className = "hero__status";
@@ -64,15 +61,19 @@ export function createApp(root: HTMLElement): void {
 
 	function render(): void {
 		const solved = new Set(progress.solved);
-		status.textContent =
-			solved.size === DAYS
-				? "Alle 24 Türchen geöffnet – frohe Weihnachten! ★"
-				: `${solved.size} von ${DAYS} Türchen geöffnet`;
+
+		if (unlockedDayCount === 0) {
+			status.textContent = "Der Kalender startet am 1. Dezember – schau bald wieder vorbei!";
+		} else if (solved.size >= unlockedDayCount) {
+			status.textContent = `Alle ${unlockedDayCount} verfügbaren Türchen geöffnet – bis morgen! ★`;
+		} else {
+			status.textContent = `${solved.size} von ${unlockedDayCount} verfügbaren Türchen geöffnet`;
+		}
 
 		renderCalendar(calendar, {
 			order: progress.order,
 			solved,
-			days,
+			unlockedDayCount,
 			onDoorClick: openDoor,
 		});
 	}
@@ -93,7 +94,7 @@ export function createApp(root: HTMLElement): void {
 				render();
 			},
 			onClosed: () => {
-				const next = nextPlayableDay(new Set(progress.solved), days);
+				const next = firstOpenDay(new Set(progress.solved), unlockedDayCount);
 				if (next !== null) {
 					calendar.querySelector<HTMLButtonElement>(`[data-day="${next}"]`)?.focus();
 				}

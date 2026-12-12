@@ -20,22 +20,25 @@ export function isOrderValid(order: unknown, days: number[]): order is number[] 
 }
 
 /**
- * Sequential unlocking: a door is playable only when every lower-numbered
- * door has been solved.
+ * Date-based unlocking without a fixed order: every door up to the number of
+ * unlocked days is playable, regardless of whether earlier doors are solved.
  */
-export function nextPlayableDay(solved: ReadonlySet<number>, days: number[]): number | null {
-	const sorted = [...days].sort((a, b) => a - b);
-	for (const day of sorted) {
-		if (!solved.has(day)) return day;
-	}
-	return null;
-}
-
 export function getDoorStatus(
 	day: number,
 	solved: ReadonlySet<number>,
-	days: number[],
+	unlockedDayCount: number,
 ): DoorStatus {
 	if (solved.has(day)) return "solved";
-	return nextPlayableDay(solved, days) === day ? "open" : "locked";
+	return day <= unlockedDayCount ? "open" : "locked";
+}
+
+/** First playable, unsolved door – used to move focus after closing a dialog. */
+export function firstOpenDay(
+	solved: ReadonlySet<number>,
+	unlockedDayCount: number,
+): number | null {
+	for (let day = 1; day <= unlockedDayCount; day += 1) {
+		if (!solved.has(day)) return day;
+	}
+	return null;
 }

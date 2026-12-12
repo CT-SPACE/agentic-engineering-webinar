@@ -31,8 +31,9 @@ body {
 body {
 	min-height: 100vh;
 	background:
-		radial-gradient(circle at 15% 0%, #ffffff 0%, transparent 45%),
-		linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+		radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.9) 0%, transparent 48%),
+		linear-gradient(180deg, #eaf4fd 0%, #d6e8f8 100%);
+	background-attachment: fixed;
 	color: var(--text);
 	font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 	line-height: 1.5;
@@ -144,7 +145,7 @@ body.has-dialog {
 		border-color 0.15s ease;
 }
 
-.door:hover:not([aria-disabled="true"]) {
+.door:not(:disabled):hover {
 	transform: translateY(-2px);
 	box-shadow: 0 14px 28px rgba(43, 58, 74, 0.14);
 }
@@ -189,36 +190,14 @@ body.has-dialog {
 	font-size: 1.7rem;
 }
 
-.door--locked {
-	background: #edf2f7;
-	border-style: dashed;
-	color: var(--muted);
-	box-shadow: none;
-	cursor: not-allowed;
-	opacity: 0.75;
-}
-
-.door--locked .door__icon {
-	filter: grayscale(1);
-	opacity: 0.45;
-}
-
-.door--big.door--locked {
-	background: #f7f3e8;
-	border-color: #d8c89a;
+/* Future and playable doors look identical – no lock, no grey-out, no cursor
+   hint. Only solved doors get their own look. */
+.door:disabled {
+	cursor: default;
 }
 
 .door--open {
-	border-color: var(--ice);
-	background: linear-gradient(160deg, #ffffff 10%, var(--ice-soft) 100%);
-	box-shadow:
-		0 0 0 3px rgba(91, 143, 185, 0.18),
-		var(--shadow);
-}
-
-.door--open .door__icon {
-	color: var(--ice-strong);
-	animation: twinkle 2.4s ease-in-out infinite;
+	background: var(--surface);
 }
 
 .door--solved {
@@ -234,18 +213,6 @@ body.has-dialog {
 
 .door--solved.door--big .door__icon {
 	font-size: 2rem;
-}
-
-@keyframes twinkle {
-	0%,
-	100% {
-		opacity: 0.5;
-		transform: scale(0.9);
-	}
-	50% {
-		opacity: 1;
-		transform: scale(1.15);
-	}
 }
 
 /* ---------- Footer ---------- */
